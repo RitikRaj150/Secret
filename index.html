@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Khushi 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial;
+  background:linear-gradient(135deg,#ff4e8a,#ff9ecb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.box{
+  background:rgba(255,255,255,0.2);
+  padding:40px;
+  border-radius:20px;
+  color:white;
+  width:440px;
+}
+
+#msg{
+  font-size:18px;
+  margin:15px 0;
+  min-height:28px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:15px;
+}
+
+#yes{background:#ff2e63;color:white;}
+#no{background:white;color:#ff2e63;position:fixed;}
+
+.loveText{
+  font-size:22px;
+  margin:10px 0;
+  animation:fadeIn 1.2s ease forwards;
+  opacity:0;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+.heart,.balloon{
+  position:absolute;
+  bottom:-60px;
+  animation:float linear infinite;
+}
+
+.heart{font-size:22px;color:#ff3366;}
+.balloon{width:30px;height:40px;border-radius:50%;}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Khushi, Will You Be My Valentine? 💖</h1>
+  <div id="msg">Khushi, you are too special to say no 😍</div>
+  <button id="yes" onclick="yesClick()">Yes 💘</button>
+  <button id="no">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const msg = document.getElementById("msg");
+
+const lines = [
+  "Khushi please think again 🥺",
+  "I brought chocolates for you 🍫",
+  "My heart chose you 💓",
+  "No button disabled by love 😌",
+  "Destiny says YES only 💞",
+  "System result: YES ✅"
+];
+
+let i = 0;
+
+function moveNo(){
+  const pad = 20;
+  const w = noBtn.offsetWidth;
+  const h = noBtn.offsetHeight;
+
+  let x = Math.random()*(window.innerWidth-w-pad*2)+pad;
+  let y = Math.random()*(window.innerHeight-h-pad*2)+pad;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  msg.innerText = lines[i % lines.length];
+  i++;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("mousedown", moveNo);
+
+function yesClick(){
+  document.body.innerHTML = `
+  <div style="color:white;padding:40px">
+    <h1>Khushi 💖 You Said YES!</h1>
+    <div class="loveText" style="animation-delay:0.3s">You just made my heart the happiest 💓</div>
+    <div class="loveText" style="animation-delay:0.9s">Today is special because of you 🌹</div>
+    <div class="loveText" style="animation-delay:1.5s">I promise lots of smiles and laughter 😄</div>
+    <div class="loveText" style="animation-delay:2.1s">More memories, more love, more us 💑</div>
+    <div class="loveText" style="animation-delay:2.7s">Happy Valentine’s Day Khushi 💘</div>
+  </div>`;
+}
+
+function heart(){
+  const e=document.createElement("div");
+  e.className="heart";
+  e.innerHTML="❤";
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),8000);
+}
+
+function balloon(){
+  const e=document.createElement("div");
+  e.className="balloon";
+  e.style.left=Math.random()*100+"vw";
+  e.style.background=["#ff4e8a","#ffd166","#06d6a0","#118ab2","#ef476f"][Math.floor(Math.random()*5)];
+  e.style.animationDuration=(6+Math.random()*5)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),11000);
+}
+
+setInterval(heart,500);
+setInterval(balloon,900);
+</script>
+
+</body>
+</html>
